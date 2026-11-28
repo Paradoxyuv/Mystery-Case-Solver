@@ -1,18 +1,61 @@
-# Mystery Case Solver — Modular Team Project
+# Mystery Case Solver
 
-## Files and member responsibilities
-- `nishant_case_manager.py` — Nishant: case data, suspect records, case selection.
-- `ankur_interview_manager.py` — Ankur: suspect interviews, question answers, interview history.
-- `yuvraj_evidence_manager.py` — Yuvraj: clue collection, duplicate prevention, evidence board.
-- `harsh_timeline_manager.py` — Harsh: case timeline and investigation activity log.
-- `aryan_game_rules.py` — Aryan: validation, scoring rules, accusation checks.
-- `main.py` — shared launcher that connects the five modules.
+## Project Overview
+Mystery Case Solver is a Python desktop investigation game. Players select a mystery, examine clues, interview suspects, review the investigation timeline, and make a final accusation.
 
-## Run
-Keep all six Python files in the same folder and run:
-`python main.py`
+## Features
+- Three mystery cases with different suspects, clues, motives, and timelines
+- Suspect information and interview questions
+- Clue collection with duplicate-clue prevention
+- Evidence board showing collected clues
+- Case timeline and investigation activity history
+- Score tracking and final accusation validation
+- Graphical interface built with Python Tkinter
 
-Python 3 with Tkinter is required.
+## Technologies Used
+- Python 3
+- Tkinter (Python GUI library)
 
-## Important
-This is a modular rebuild/prototype based on the Mystery Case Solver concept. Test it on your computer and compare the case text and rules with the team's approved project before replacing or submitting anything. Each member should review, understand, test, and genuinely improve their assigned module before claiming it as their individual work. The UI and launcher are shared integration code, not a separate member's individual contribution.
+## Team Members and Module Responsibilities
+| Team member | Module | Responsibility |
+|---|---|---|
+| Nishant Sharma | `nishant_case_manager.py` | Case data, suspect records, and case selection |
+| Ankur Sharma | `ankur_interview_manager.py` | Suspect interviews, answers, and interview history |
+| Yuvraj Dua | `yuvraj_evidence_manager.py` | Clue collection, duplicate prevention, and evidence board |
+| Harsh Tyagi | `harsh_timeline_manager.py` | Case timeline and investigation activity log |
+| Aryan Sinha | `aryan_game_rules.py` | Scoring, validation, and accusation rules |
+
+`main.py` connects the modules and launches the game.
+
+## How to Run
+1. Install Python 3.
+2. Keep `main.py` and all five module files in the same folder.
+3. Open a terminal or command prompt in that folder.
+4. Run:
+
+```bash
+python main.py
+```
+
+Tkinter is required for the graphical interface and is included with many standard Python installations.
+
+## How to Play
+1. Select one of the available mystery cases.
+2. Review the suspect statements.
+3. Collect clues and examine the evidence board.
+4. Interview suspects using the available questions.
+5. Review the case timeline and your investigation history.
+6. Collect at least three clues before making a final accusation.
+7. Check your result and score.
+
+## Project Structure
+```text
+Mystery-Case-Solver/
+├── README.md
+├── main.py
+├── nishant_case_manager.py
+├── ankur_interview_manager.py
+├── yuvraj_evidence_manager.py
+├── harsh_timeline_manager.py
+└── aryan_game_rules.py
+```
