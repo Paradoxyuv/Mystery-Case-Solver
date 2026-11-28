@@ -1,37 +1,28 @@
-"""Ankur Sharma: suspect directory, interview questions, and interview history."""
+"""Ankur Sharma — interview questions, answers, and interview tracking."""
 
 class InterviewManager:
     QUESTIONS = [
-        "Where were you at the time of the incident?",
-        "Did you have any disagreement or motive?",
-        "Did you notice anything unusual?"
+        "Where were you around the incident time?",
+        "Did you have a disagreement with anyone?",
+        "Do you know anything about the missing item?"
     ]
 
     def __init__(self):
-        self.interview_history = []
+        self.questioned = []
 
-    def get_suspect_statement(self, case, suspect_name):
-        for suspect in case["suspects"]:
-            if suspect["name"] == suspect_name:
-                return suspect["statement"]
-        return "Suspect not found."
+    def get_statement(self, suspect):
+        return suspect.statement
 
-    def ask_question(self, case, suspect_name, question_number):
-        if suspect_name not in [s["name"] for s in case["suspects"]]:
-            return "This suspect is not part of the selected case."
-        if question_number not in (1, 2, 3):
-            return "Choose a question number from 1 to 3."
-        answers = case["answers"].get(suspect_name, [])
-        if len(answers) < question_number:
-            return "No answer is available for this question."
-        answer = answers[question_number - 1]
-        record = (suspect_name, question_number, answer)
-        if record not in self.interview_history:
-            self.interview_history.append(record)
-        return answer
-
-    def get_history(self):
-        return list(self.interview_history)
+    def answer_question(self, case, suspect, question_index):
+        if suspect.name not in [person.name for person in case["suspects"]]:
+            return None, "This person is not a suspect in the selected case."
+        if question_index not in range(len(self.QUESTIONS)):
+            return None, "Choose a valid interview question."
+        first_interview = suspect.name not in self.questioned
+        if first_interview:
+            self.questioned.append(suspect.name)
+        answer = case["answers"][suspect.name][question_index]
+        return answer, first_interview
 
     def reset(self):
-        self.interview_history.clear()
+        self.questioned.clear()

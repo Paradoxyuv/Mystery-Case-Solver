@@ -1,61 +1,45 @@
 # Mystery Case Solver
 
-## Project Overview
-Mystery Case Solver is a Python desktop investigation game. Players select a mystery, examine clues, interview suspects, review the investigation timeline, and make a final accusation.
+A Python Tkinter desktop investigation game with three fictional mystery cases.
 
-## Features
-- Three mystery cases with different suspects, clues, motives, and timelines
-- Suspect information and interview questions
-- Clue collection with duplicate-clue prevention
-- Evidence board showing collected clues
-- Case timeline and investigation activity history
-- Score tracking and final accusation validation
-- Graphical interface built with Python Tkinter
-
-## Technologies Used
-- Python 3
-- Tkinter (Python GUI library)
-
-## Team Members and Module Responsibilities
-| Team member | Module | Responsibility |
-|---|---|---|
-| Nishant Sharma | `nishant_case_manager.py` | Case data, suspect records, and case selection |
-| Ankur Sharma | `ankur_interview_manager.py` | Suspect interviews, answers, and interview history |
-| Yuvraj Dua | `yuvraj_evidence_manager.py` | Clue collection, duplicate prevention, and evidence board |
-| Harsh Tyagi | `harsh_timeline_manager.py` | Case timeline and investigation activity log |
-| Aryan Sinha | `aryan_game_rules.py` | Scoring, validation, and accusation rules |
-
-`main.py` connects the modules and launches the game.
-
-## How to Run
-1. Install Python 3.
-2. Keep `main.py` and all five module files in the same folder.
-3. Open a terminal or command prompt in that folder.
-4. Run:
-
+## Run the game
+Keep all six Python files in the same folder and run:
 ```bash
 python main.py
 ```
 
-Tkinter is required for the graphical interface and is included with many standard Python installations.
+## Five-member code division
 
-## How to Play
-1. Select one of the available mystery cases.
-2. Review the suspect statements.
-3. Collect clues and examine the evidence board.
-4. Interview suspects using the available questions.
-5. Review the case timeline and your investigation history.
-6. Collect at least three clues before making a final accusation.
-7. Check your result and score.
+These are real, separate modules imported by `main.py`. The game runs as one application; do not run the individual module files.
 
-## Project Structure
-```text
-Mystery-Case-Solver/
-├── README.md
-├── main.py
-├── nishant_case_manager.py
-├── ankur_interview_manager.py
-├── yuvraj_evidence_manager.py
-├── harsh_timeline_manager.py
-└── aryan_game_rules.py
-```
+1. **Nishant Sharma — `nishant_case_data.py`**
+   - `Suspect` class and the three complete case dictionaries.
+   - Stores suspects, locations, clues, clue facts, interview answers, timelines and explanations.
+
+2. **Ankur Sharma — `ankur_interview_manager.py`**
+   - Interview questions and answer lookup.
+   - Checks the selected suspect and tracks which suspects have been interviewed.
+
+3. **Yuvraj Dua — `yuvraj_evidence_manager.py`**
+   - Collects clues and prevents duplicate collection.
+   - Supplies the collected clues for the evidence board.
+
+4. **Harsh Tyagi — `harsh_timeline_manager.py`**
+   - Returns case timeline and explanation.
+   - Tracks which investigation scenes have been visited.
+
+5. **Aryan Sinha — `aryan_game_rules.py`**
+   - Score values, score updates and reset.
+   - Enforces the three-clue minimum and validates final accusations.
+
+`main.py` is the shared Tkinter interface. It imports and uses all five modules.
+
+## Interface improvements
+- Clue descriptions and their meaning are shown directly on the scene screen.
+- Interview questions remain visible; answers appear inside the game screen.
+- Evidence board lists the full text of collected clues.
+- No message boxes are used for clue collection or interview answers, so those interactions do not trigger popup alert sounds.
+- The main content area is scrollable for smaller screens.
+
+## Notes
+The five module files are intended to be imported by `main.py`. Run the complete game using `python main.py`.
