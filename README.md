@@ -1,4 +1,4 @@
-# Mystery Case Solver
+ # Mystery Case Solver
 
 A Python Tkinter desktop investigation game with three fictional mystery cases.
 
